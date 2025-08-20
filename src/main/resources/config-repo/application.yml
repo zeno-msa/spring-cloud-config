@@ -1,0 +1,30 @@
+# 모든 서비스 공통 설정
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+# JWT 공통 설정 (Gateway에서 auth 처리)
+jwt:
+  secret-key: "your-secret-key-here"  # 실제로는 암호화 필요
+  expiration: 3600000  # 1시간
+
+# 공통 CORS 설정
+cors:
+  allowed-origins:
+    - "http://localhost:3000"  # React 개발서버
+    - "https://yourdomain.com"
+  allowed-methods:
+    - GET
+    - POST
+    - PUT
+    - DELETE
+    - OPTIONS
+  allowed-headers: "*"
+  allow-credentials: true
+
+# 서비스 디스커버리 준비 (나중에 Eureka 사용 시)
+eureka:
+  client:
+    enabled: false  # 일단 비활성화
