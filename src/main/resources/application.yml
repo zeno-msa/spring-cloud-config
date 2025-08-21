@@ -5,16 +5,26 @@ spring:
   application:
     name: spring-cloud-config
 
-  # ?? ????? ?? (1??)
   cloud:
     config:
       server:
-        native:
-          search-locations: classpath:/config-repo
+        git:
+          uri: https://github.com/zeno-msa/config-repo.git
+          default-label: main
+          username: ${GITHUB_USERNAME}
+          password: ${GITHUB_TOKEN}
+          search-paths: '{application}'
+          clone-on-start: true
+          force-pull: true
+        health:
+          repositories:
+            config-repo:
+              label: main
+              name: config-repo
+              profiles: default
   profiles:
-    active: native
+    active: git
 
-# Gateway?? ??? ? ??? ???? actuator?
 management:
   endpoints:
     web:
@@ -22,9 +32,8 @@ management:
         include: health,info
   endpoint:
     health:
-      show-details: when-authorized
+      show-details: always
 
-# ???? ??
 logging:
   level:
     org.springframework.cloud.config: INFO
