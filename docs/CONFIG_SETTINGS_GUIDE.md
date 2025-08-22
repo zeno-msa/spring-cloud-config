@@ -117,8 +117,6 @@ Repository 연결 상태 모니터링 설정
 
 ## 🔧 환경변수 목록
 
-실행 시 설정해야 할 환경변수들:
-
 ```bash
 # GitHub 인증 정보
 export GITHUB_USERNAME=your-github-username
@@ -147,53 +145,4 @@ config-repo/
 └── product-service/            # Product Service 전용 폴더
     ├── product-service.yml
     └── product-service-dev.yml
-```
-
----
-
-## 🔍 Health Check 예시
-
-### 정상 상태 응답
-```bash
-curl http://localhost:8888/actuator/health
-```
-
-```json
-{
-  "status": "UP",
-  "components": {
-    "configServer": {
-      "status": "UP",
-      "details": {
-        "config-repo": {
-          "status": "UP",
-          "details": {
-            "repository": "https://github.com/user/config-repo.git",
-            "label": "main"
-          }
-        }
-      }
-    }
-  }
-}
-```
-
-### 연결 실패 응답
-```json
-{
-  "status": "DOWN",
-  "components": {
-    "configServer": {
-      "status": "DOWN",
-      "details": {
-        "config-repo": {
-          "status": "DOWN",
-          "details": {
-            "error": "Cannot clone repository"
-          }
-        }
-      }
-    }
-  }
-}
 ```
